@@ -1241,6 +1241,57 @@ main{overflow-y:auto!important}
   #publications .publication-list p{font-size:clamp(10px,1.4vh,12px)!important}
   #publications .publication-list article>a{font-size:clamp(10px,1.4vh,12px)!important}
 }
+/* Desktop: the menu page area starts right after the menu block */
+@media (min-width:851px){
+  main>section.section{padding-left:clamp(16px,1.6vw,24px)!important}
+}
+/* Desktop: page numbers sit on the bottom edge of each paged menu */
+@media (min-width:761px){
+  #projects,#publications,#oral-presentation,#patents,#reviewer{padding-bottom:6px!important}
+  #projects .section-main,#publications .section-main,#oral-presentation .section-main,#patents .section-main,#reviewer .section-main{padding-bottom:0!important}
+  #publications .section-main{display:flex!important;flex-direction:column!important}
+  #publications .publication-list{order:0}
+  #publications .text-link{order:1;margin:6px 0 0!important;align-self:flex-start}
+  #projects .projects-pagination,#publications .publication-pagination,#oral-presentation .oral-pagination,#patents .patents-pagination,#reviewer .reviewer-pagination{order:2;margin-top:auto!important;margin-bottom:0!important;padding-top:0!important}
+}
+/* Desktop: content block ends exactly 1 cm (38px) above the pagination block */
+@media (min-width:761px){
+  #projects .project-list,#oral-presentation-list,#patent-list,#reviewer-list{flex:1 1 auto!important;min-height:0!important;margin-bottom:38px!important;overflow:hidden!important}
+  #publications .publication-list{flex:1 1 auto!important;min-height:0!important;margin-bottom:0!important}
+  #publications .text-link{margin:0 0 38px!important}
+}
+/* Desktop: keep five oral presentations on one screen */
+@media (min-width:761px){
+  #oral-presentation .oral-presentation-item{padding:10px 18px!important}
+  #oral-presentation .keynote-presentation{margin:4px 0!important}
+}
+/* Desktop: headings and pagination never shrink, so the 1 cm gap holds on short screens */
+@media (min-width:761px){
+  #projects .section-heading,#publications .section-heading,#oral-presentation .section-heading,#patents .section-heading,#reviewer .section-heading,#projects .projects-pagination,#publications .publication-pagination,#oral-presentation .oral-pagination,#patents .patents-pagination,#reviewer .reviewer-pagination,#publications .text-link{flex-shrink:0!important}
+}
+/* Short screens: the page is scaled to 84%, so the 1 cm gap is set larger to keep it at 38px on screen */
+@media (min-width:761px) and (max-height:700px){
+  #projects .project-list,#oral-presentation-list,#patent-list,#reviewer-list{margin-bottom:45px!important}
+  #publications .text-link{margin-bottom:45px!important}
+}
+</style>
+<style id="seven-per-page-fit">
+@media (min-width:761px){
+#patent-list .patent-item{padding:clamp(7px,1.1vh,11px) 20px!important;gap:clamp(6px,1vh,10px)!important}
+#patent-list .patent-item h3,#patent-list .patent-item h4,#patent-list .patent-item strong:first-child{font-size:clamp(13px,1.15vw,15px)!important;line-height:1.25!important}
+#patent-list .patent-meta{gap:clamp(4px,.8vh,8px)!important}
+#oral-presentation-list .oral-presentation-item{padding:clamp(5px,.9vh,9px) 18px!important;gap:14px!important}
+#oral-presentation-list .oral-event{font-size:11px!important;line-height:1.35!important}
+#oral-presentation-list .oral-presentation-content h3{font-size:clamp(13px,1.15vw,15px)!important;line-height:1.25!important;margin:0 0 3px!important}
+#publications #publication-list article{padding:clamp(7px,1.45vh,14px) 0!important}
+#publications #publication-list h3{font-size:clamp(13px,1.15vw,16px)!important;line-height:1.28!important}
+#publications #publication-list p{font-size:clamp(11px,.9vw,12px)!important}
+}
+</style>
+<style id="pager-top-rule">
+@media (min-width:761px){
+.projects-pagination,.publication-pagination,.oral-pagination,.patents-pagination,.reviewer-pagination{border-top:1px solid #b8d3bd!important;padding-top:6px!important}
+}
 </style>
 </head>
 <body>
@@ -1490,7 +1541,7 @@ main{overflow-y:auto!important}
   const pager = document.getElementById('publication-pagination');
   const pubSearch = document.getElementById('publication-search');
   const pubEmpty = document.getElementById('publication-empty');
-  const pageSize = 8;
+  const pageSize = 7;
   let publicationMatches = publicationItems.slice();
   let publicationPage = 1;
 
@@ -1587,7 +1638,7 @@ main{overflow-y:auto!important}
   const projectPager = document.getElementById('projects-pagination');
   if (projectList && projectPager) {
     const projectItems = sortNewestFirst(projectList, item => yearFromText(item.querySelector('.project-year')?.textContent));
-    const projectPageSize = 5;
+    const projectPageSize = 7;
     const projectPageCount = Math.max(1, Math.ceil(projectItems.length / projectPageSize));
     let projectPage = 1;
     function renderProjectPage(nextPage) {
@@ -1621,7 +1672,7 @@ main{overflow-y:auto!important}
   const oralPager = document.getElementById('oral-presentation-pagination');
   if (oralList && oralPager) {
     const oralItems = sortNewestFirst(oralList, item => yearFromText(item.dataset.year || item.querySelector('.oral-year')?.textContent));
-    const oralPageSize = 5;
+    const oralPageSize = 7;
     const oralPageCount = Math.max(1, Math.ceil(oralItems.length / oralPageSize));
     let oralPage = 1;
     function renderOralPage(nextPage) {
@@ -1661,7 +1712,7 @@ main{overflow-y:auto!important}
       const yearText = item.querySelector('.patent-meta span:first-child strong')?.textContent;
       return yearFromText(yearText) || yearFromText(item.querySelector('.patent-meta span:last-child strong')?.textContent);
     });
-    const patentPageSize = 5;
+    const patentPageSize = 7;
     const patentPageCount = Math.max(1, Math.ceil(patentItems.length / patentPageSize));
     let patentPage = 1;
     function renderPatentPage(nextPage) {
