@@ -1157,6 +1157,36 @@ main > section.contact.page-active {
 @media print{#metadata-ongoing .metadata-dashboard{break-inside:avoid}}
 
 </style>
+<style>
+/* Layout fix: content must never be clipped on short or narrow screens */
+main{overflow-y:auto!important}
+#projects,#publications{height:auto!important;min-height:100vh!important;max-height:none!important}
+#projects .section-main,#publications .section-main{max-height:none!important;overflow:visible!important}
+
+/* Projects: wider project names and funding-source column */
+#projects .section-main{width:min(1280px,100%)!important;max-width:1280px!important}
+#projects .project-item{grid-template-columns:minmax(0,1fr) minmax(240px,320px)!important}
+#projects .project-item h3{font-size:clamp(16px,1.35vw,19px)!important;line-height:1.4!important}
+#projects .projects-pagination{flex-wrap:wrap;row-gap:8px;margin:20px 0 28px!important}
+@media (max-width:760px){#projects .project-item{grid-template-columns:1fr!important}}
+
+/* Publications: readable titles, prominent DOI links, search, pager placement */
+#publications .publication-list h3{font-size:clamp(15px,1.4vw,19px)!important;line-height:1.35!important}
+#publications .publication-list article{grid-template-columns:58px minmax(0,1fr) 84px!important;gap:16px!important}
+#publications .publication-list article>a{font-size:12px!important;font-weight:700!important;letter-spacing:.04em!important;color:#fff!important;background:#087F65;padding:5px 9px;text-align:center;white-space:nowrap;justify-self:end;align-self:start}
+#publications .publication-list article>a:hover{background:#05523F}
+#publications .publication-tools{display:flex!important;justify-content:space-between!important;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px!important}
+#publications .pub-search{flex:1 1 260px;max-width:460px}
+#publications .pub-search input{width:100%;padding:10px 14px;border:1px solid #7FA88A;background:#fff;color:#173B2B;font:500 13px "DM Sans",sans-serif;border-radius:0}
+#publications .pub-search input:focus{outline:2px solid #087F65;outline-offset:1px}
+#publications .pub-empty{margin:18px 0;color:#173B2B;font-size:14px}
+#publications .publication-pagination{flex-wrap:wrap;row-gap:8px;margin:16px 0 28px!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media (max-width:760px){
+  #publications .publication-list article{grid-template-columns:44px minmax(0,1fr)!important;gap:10px!important}
+  #publications .publication-list article>a{grid-column:2!important;justify-self:start!important}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -1217,7 +1247,7 @@ main > section.contact.page-active {
 <section class="section publications" id="publications">
 <div class="section-kicker">PUBLICATIONS</div><div class="section-main">
 <div class="section-heading"><p class="eyebrow">SCIENTIFIC OUTPUT</p><h2>Selected publications</h2><p class="muted">Add journal articles, conference papers, books, DOIs, and links to full texts.</p></div>
-<div class="publication-tools"><button class="print-button" id="print-publications" type="button">Print publication list</button></div>
+<div class="publication-tools"><label class="pub-search"><span class="sr-only">Search publications</span><input id="publication-search" type="search" placeholder="Search by year, title, journal, or DOI" autocomplete="off"></label><button class="print-button" id="print-publications" type="button">Print publication list</button></div>
 <div class="publication-list" id="publication-list"><article>
 <span class="pub-year">2022</span>
 <div><h3>A novel mesoporous activated carbon derived from calliandra calothyrsus via physical activation: saturation and superheated</h3><p>Energies</p></div>
@@ -1303,7 +1333,7 @@ main > section.contact.page-active {
 <div><h3>Nanoarchitectonics and electrochemical behavior of biomass-based activated carbon and commercial lignocellulosic material</h3><p>Carbon Resources Conversion</p></div>
 <a aria-label="Open DOI for Nanoarchitectonics and electrochemical behavior of biomass-based activated carbon and commercial lignocellulosic material" href="https://doi.org/10.1016/j.crcon.2026.100494" rel="noreferrer" target="_blank">DOI ↗</a>
 </article></div>
-<div aria-label="Publication pages" class="publication-pagination" id="publication-pagination"></div>
+<p class="pub-empty" id="publication-empty" hidden>No publications match this search.</p><div aria-label="Publication pages" class="publication-pagination" id="publication-pagination"></div>
 <a class="text-link" href="https://scholar.google.com/citations?user=riwFMtcAAAAJ&amp;hl=id" rel="noreferrer" target="_blank">View complete Google Scholar profile ↗</a>
 </div>
 </section>
@@ -1403,15 +1433,20 @@ main > section.contact.page-active {
   if (publicationList) sortNewestFirst(publicationList, item => yearFromText(item.querySelector('.pub-year')?.textContent));
   const publicationItems = [...document.querySelectorAll('#publication-list article')];
   const pager = document.getElementById('publication-pagination');
+  const pubSearch = document.getElementById('publication-search');
+  const pubEmpty = document.getElementById('publication-empty');
   const pageSize = 8;
-  const pageCount = Math.max(1, Math.ceil(publicationItems.length / pageSize));
+  let publicationMatches = publicationItems.slice();
   let publicationPage = 1;
 
   function renderPublicationPage(nextPage) {
+    const pageCount = Math.max(1, Math.ceil(publicationMatches.length / pageSize));
     publicationPage = Math.max(1, Math.min(pageCount, nextPage));
-    publicationItems.forEach((item, index) => {
+    publicationItems.forEach(item => { item.hidden = true; });
+    publicationMatches.forEach((item, index) => {
       item.hidden = index < (publicationPage - 1) * pageSize || index >= publicationPage * pageSize;
     });
+    if (pubEmpty) pubEmpty.hidden = publicationMatches.length > 0;
     pager.replaceChildren();
 
     const previous = document.createElement('button');
@@ -1437,6 +1472,17 @@ main > section.contact.page-active {
     next.disabled = publicationPage === pageCount;
     next.addEventListener('click', () => renderPublicationPage(publicationPage + 1));
     pager.append(next);
+  }
+
+  if (pubSearch) {
+    pubSearch.addEventListener('input', () => {
+      const terms = pubSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      publicationMatches = publicationItems.filter(item => {
+        const text = item.textContent.toLowerCase().replace(/\s+/g, ' ');
+        return terms.every(term => text.includes(term));
+      });
+      renderPublicationPage(1);
+    });
   }
 
   renderPublicationPage(1);
