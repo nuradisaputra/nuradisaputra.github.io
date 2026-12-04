@@ -1,0 +1,38 @@
+name: Publish dev branch to main
+
+on:
+  push:
+    branches:
+      - claude/project-thread-n7nbco
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a PR if the branch has changes, then squash-merge it
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          OWNER="${REPO%%/*}"
+          CHANGED=$(gh api "repos/$REPO/compare/main...$BRANCH" --jq '.files | length')
+          if [ "$CHANGED" -eq 0 ]; then
+            echo "No file differences from main; nothing to publish."
+            exit 0
+          fi
+          PR=$(gh api "repos/$REPO/pulls?state=open&head=$OWNER:$BRANCH" --jq '.[0].number // empty')
+          if [ -z "$PR" ]; then
+            PR=$(gh api -X POST "repos/$REPO/pulls" \
+              -f title="Publish $BRANCH" \
+              -f head="$BRANCH" \
+              -f base=main \
+              -f body="Opened automatically by the publish workflow on push to $BRANCH." \
+              --jq .number)
+          fi
+          gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=squash --jq '"Merged PR #'"$PR"': " + (.merged|tostring)'
