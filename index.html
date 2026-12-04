@@ -1359,6 +1359,35 @@ main>section:not(#home) .section-main{height:auto!important;max-height:none!impo
 main>section:not(#home) .identifier-grid,main>section:not(#home) .publication-list,main>section:not(#home) .patent-list{overflow:visible!important}
 }
 </style>
+<style id="stage-1-2-style">
+main>section{--accent:#0E7C66}
+#identifiers{--accent:#2563EB}
+#projects{--accent:#B45309}
+#publications{--accent:#7C3AED}
+#oral-presentation{--accent:#BE185D}
+#books{--accent:#4D7C0F}
+#patents{--accent:#0E7490}
+#reviewer{--accent:#4338CA}
+#metadata-ongoing{--accent:#475569}
+#about{--accent:#C2410C}
+#contact{--accent:#0F766E}
+main>section .section-kicker{color:var(--accent)}
+main>section:not(#identifiers) .research-card:hover,main>section:not(#identifiers) .publication-list article:hover{border-color:var(--accent)!important;transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,48,42,.10)}
+main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .publication-list article{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.copy-btn{display:inline-block;margin:8px 0 0 0;font:600 10px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,#0F766E);background:transparent;border:1px solid var(--accent,#0F766E);padding:6px 11px;cursor:pointer}
+.copy-btn:hover,.copy-btn:focus-visible{background:var(--accent,#0F766E);color:#fff;outline:2px solid var(--accent,#0F766E);outline-offset:2px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14302A;color:#fff;padding:9px 16px;border-radius:999px;font:600 12px "DM Sans",sans-serif;opacity:0;transition:opacity .2s ease;pointer-events:none;z-index:300}
+#toast.show{opacity:1}
+.cert-dialog{width:min(920px,94vw);height:min(88vh,900px);padding:0;border:1px solid #D7E6DA;border-radius:12px;overflow:hidden;background:#fff;color:#14302A}
+.cert-dialog::backdrop{background:rgba(7,17,30,.6)}
+.cert-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #D7E6DA;font:600 13px "DM Sans",sans-serif}
+.cert-close{background:transparent;border:1px solid #D7E6DA;width:32px;height:32px;font-size:18px;cursor:pointer;color:#14302A}
+.cert-close:focus-visible{outline:2px solid #0E7C66}
+#cert-frame{display:block;width:100%;height:calc(100% - 92px);border:0}
+.cert-foot{padding:8px 14px;font:600 12px "DM Sans",sans-serif}
+.cert-foot a{color:#0E7C66}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}main>section:not(#identifiers) .research-card:hover,main>section:not(#identifiers) .publication-list article:hover{transform:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -1522,7 +1551,7 @@ main>section:not(#home) .identifier-grid,main>section:not(#home) .publication-li
 <section class="section projects" id="projects">
 <div class="section-kicker">PROJECTS</div><div class="section-main"><div class="section-heading"><p class="eyebrow">RESEARCH PORTFOLIO</p><h2>Research projects</h2><p class="muted">Selected research projects and their funding sources.</p></div><div class="project-list" id="project-list"><article class="project-item" data-order="1"><h3>Activated Carbon Manufacturing Using a Superheating Reactor and Product Commercialization</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>Indonesia Endowment Fund for Education (LPDP)</strong></p></article><article class="project-item" data-order="2"><h3>Utilization of Post-Harvest Forest Products for Energy, Food, and Alternative Medicines from Forest Resources</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>State Budget (DIPA), Ministry of Environment and Forestry (MoEF)</strong></p></article><article class="project-item" data-order="3"><h3>Application of Integrated Charcoal and Bamboo Technologies to Support Smart Tourism in the Lake Toba Area</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>2019 State Budget (DIPA), Forestry Research, Development and Innovation Agency</strong></p></article><article class="project-item" data-order="4"><h3>Implementation of Integrated Charcoal Science and Technology in the Development of Community-Based Peat Cultivation Systems</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>State Budget (DIPA), Ministry of Environment and Forestry (MoEF)</strong></p></article><article class="project-item" data-order="5"><h3>Synthesis of Porous Activated Carbon from Green Precursors to Improve Supercapacitor Electrode Performance</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>State Budget (DIPA), Ministry of Environment and Forestry (MoEF)</strong></p></article><article class="project-item" data-order="6"><h3>Structural Study and Utilization of Activated Carbon as an Electrode Material for Microgrid System Development</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>Ministry of Education, Culture, Research, and Technology (MoECRT)</strong></p></article><article class="project-item" data-order="8"><h3>Effect of Activated Carbon Pore Structure (Red Calliandra, Coconut Shell, and Bamboo) on Supercapacitor Electrode Capacitance</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>ORHL</strong></p></article><article class="project-item" data-order="9"><h3>RIIM Biology: Immobilization of Phytase Enzyme on Functionalized Activated Carbon for Hydrolysis of Phytate Phosphate Groups</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>National Research and Innovation Agency (BRIN)</strong></p></article><article class="project-item" data-order="10"><h3>RIIM Competition: Smoke-Liquid- and Heteroatom-Modified Biochar Aerogel as a Growing Medium for Land Reclamation and Environmental Remediation</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>Indonesia Endowment Fund for Education (LPDP)</strong></p></article><article class="project-item" data-order="11"><h3>Formulation of an Environmentally Friendly Soil Amendment Based on Oil Palm Solid Waste Biochar and Indigenous Low-Molecular-Weight Organic Acids from Pine Leaves (Pinus merkusii Jungh. &amp; de Vriese)</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>Indonesia Endowment Fund for Education (LPDP)</strong></p></article><article class="project-item" data-order="12"><h3>Synergistic Valorization of Waste Coconut Shell via Catalytic Pyrolysis: Co-Production of Biofuels and High-Performance Activated Carbon for Energy Storage (COCOPPYRO)</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>Indonesia Endowment Fund for Education (LPDP)</strong></p></article><article class="project-item" data-order="13"><h3>Biomass-Based Carbon Materials for Energy Conversion and Storage — Research Collaboration Center</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>Indonesia Endowment Fund for Education (LPDP)</strong></p></article><article class="project-item" data-order="14"><h3>Development of Biomass-Based Supercapacitors as a Green Energy Storage Technology</h3><p class="project-funder"><span>FUNDING SOURCE</span><strong>Ministry of Science and Technology</strong></p></article></div><div aria-label="Project pages" class="projects-pagination" id="projects-pagination"></div></div>
 </section>
-<section class="contact" id="contact"><div><p class="eyebrow">CONTACT</p><h2>Let’s build meaningful<br/><span>research collaborations.</span></h2><p>Open to scientific discussions, research collaborations, academic invitations, and technology development opportunities.</p></div><div class="contact-detail"><span>EMAIL</span><a href="mailto:nadisaputra@gmail.com">nadisaputra@gmail.com ↗</a><a class="contact-extra" href="mailto:nura033@brin.go.id">nura033@brin.go.id ↗</a><span>INSTITUTION</span><p>National Research and Innovation Agency (BRIN)</p><span>LOCATION</span><p>Indonesia</p></div></section>
+<section class="contact" id="contact"><div><p class="eyebrow">CONTACT</p><h2>Let’s build meaningful<br/><span>research collaborations.</span></h2><p>Open to scientific discussions, research collaborations, academic invitations, and technology development opportunities.</p></div><div class="contact-detail"><span>EMAIL</span><a href="mailto:nadisaputra@gmail.com">nadisaputra@gmail.com ↗</a><button type="button" class="copy-btn" data-copy="nadisaputra@gmail.com">Copy email</button><a class="contact-extra" href="mailto:nura033@brin.go.id">nura033@brin.go.id ↗</a><button type="button" class="copy-btn" data-copy="nura033@brin.go.id">Copy email</button><span>INSTITUTION</span><p>National Research and Innovation Agency (BRIN)</p><span>LOCATION</span><p>Indonesia</p></div></section>
 </main>
 <footer><a class="brand" href="#home"><span>NUR ADI SAPUTRA, Ph.D.<span class="brand-sub">MATERIALS • ENERGY • INNOVATION</span></span></a><p>© <span id="year"></span> Nur Adi Saputra, Ph.D. All rights reserved.</p><a href="#home">BACK TO TOP ↑</a></footer>
 <script>
@@ -1816,6 +1845,33 @@ main>section:not(#home) .identifier-grid,main>section:not(#home) .publication-li
     renderPatentPage(1);
   }
 
+})();
+</script>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="cert-dialog" class="cert-dialog" aria-labelledby="cert-title">
+<div class="cert-head"><span id="cert-title">Certificate</span><button type="button" class="cert-close" aria-label="Close certificate">×</button></div>
+<iframe id="cert-frame" title="Certificate preview"></iframe>
+<div class="cert-foot"><a id="cert-open" href="#" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+</dialog>
+<script id="stage-1-2-script">
+(function(){
+  var toast=document.getElementById('toast'),tm;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('show');},1600);}
+  var dlg=document.getElementById('cert-dialog'),frame=document.getElementById('cert-frame');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.copy-btn');
+    if(b){e.preventDefault();var v=b.getAttribute('data-copy');
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){say('Copied: '+v);},function(){say('Copy failed. Please copy manually.');});}
+      else{say('Copy not supported here.');}
+      return;}
+    var c=e.target.closest('a.certificate-link');
+    if(c){e.preventDefault();frame.src=c.href;document.getElementById('cert-open').href=c.href;
+      document.getElementById('cert-title').textContent=(c.closest('.reviewer-card,article,li,div')||c).textContent.trim().slice(0,70)||'Certificate';
+      if(dlg.showModal){dlg.showModal();}else{window.open(c.href,'_blank');}}
+  });
+  dlg.querySelector('.cert-close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
+  dlg.addEventListener('close',function(){frame.src='about:blank';});
 })();
 </script>
 </body>
