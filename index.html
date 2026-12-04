@@ -1336,24 +1336,41 @@ main{overflow-y:auto!important}
 </style>
 <style id="print-cv-menu">
 .brand-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:7px;flex:0 0 auto}
-.print-cv{position:relative;font:600 9px "Space Grotesk",sans-serif;letter-spacing:.14em}
-.print-cv summary{list-style:none;cursor:pointer;display:inline-block;color:var(--cyan);border:1px solid var(--line);padding:4px 9px;white-space:nowrap}
-.print-cv summary::-webkit-details-marker{display:none}
-.print-cv summary:hover,.print-cv[open] summary{background:var(--cyan);color:var(--bg)}
-.print-cv-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:170px;z-index:200;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);padding:6px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.print-cv-menu a{padding:9px 14px;font:500 12px "DM Sans",sans-serif;letter-spacing:0;color:var(--text);white-space:nowrap}
-.print-cv-menu a:hover{color:var(--cyan)}
+.print-cv{display:inline-block;font:600 9px "Space Grotesk",sans-serif;letter-spacing:.14em;color:var(--cyan);border:1px solid var(--line);padding:4px 9px;white-space:nowrap;text-decoration:none}
+.print-cv:hover{background:var(--cyan);color:var(--bg)}
 body.sidebar-collapsed .print-cv{display:none}
+.print-cv-panel{display:none;padding:70px 7vw 60px;scroll-margin-top:90px;background:var(--bg)}
+.print-cv-panel:target{display:block}
+.print-cv-panel h2{font:700 clamp(28px,4vw,44px) "Space Grotesk",sans-serif;margin:8px 0 10px;line-height:1.15}
+.print-cv-panel>p{color:var(--muted);margin:0 0 34px;max-width:620px}
+.print-cv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.print-cv-card{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px}
+.print-cv-card a.thumb{display:block;border:1px solid var(--line);overflow:hidden;background:#fff}
+.print-cv-card img{display:block;width:100%;height:auto}
+.print-cv-card h3{margin:0;font:700 16px "Space Grotesk",sans-serif}
+.print-cv-card a.open{font:600 11px "DM Sans",sans-serif;letter-spacing:.08em;color:var(--cyan)}
+.print-cv-close{display:inline-block;margin-top:34px;font:600 11px "DM Sans",sans-serif;letter-spacing:.1em;color:var(--text);border:1px solid var(--line);padding:9px 14px}
+@media(max-width:850px){.brand-wrap{display:contents}.print-cv{margin-left:auto;margin-right:14px;align-self:center}}
 </style>
 </head>
 <body>
 <header class="site-header">
-<div class="brand-wrap"><a class="brand" href="#home"><span>NUR ADI SAPUTRA, Ph.D.<span class="brand-sub">MATERIALS • ENERGY • INNOVATION</span></span></a><details class="print-cv"><summary>PRINT CV</summary><div class="print-cv-menu"><a href="assets/cv/CV_Nur_Adi_Saputra_Formal.pdf" target="_blank" rel="noopener">CV Formal</a><a href="assets/cv/CV_Nur_Adi_Saputra_Modern.pdf" target="_blank" rel="noopener">CV Coloured</a><a href="assets/cv/CV_Nur_Adi_Saputra_BRIN.pdf" target="_blank" rel="noopener">CV BRIN</a></div></details></div>
+<div class="brand-wrap"><a class="brand" href="#home"><span>NUR ADI SAPUTRA, Ph.D.<span class="brand-sub">MATERIALS • ENERGY • INNOVATION</span></span></a><a class="print-cv" href="#print-cv">PRINT CV</a></div>
 <button aria-expanded="false" aria-label="Open navigation" class="menu-toggle">☰</button>
 <nav aria-label="Main navigation" class="nav"><a href="#home">Home</a><a href="#research">Research Field</a><a href="#identifiers">Research IDs</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#oral-presentation">Oral Presentation</a><a href="#books">Books</a><a href="#patents">Patents</a><a href="#reviewer">Reviewer</a><a href="#metadata-ongoing">Metadata (On-going)</a><a href="#about">About</a><a class="nav-contact" href="#contact">Contact ↗</a>
 </nav>
 </header>
 <main>
+<section class="print-cv-panel" id="print-cv" aria-labelledby="print-cv-title">
+<h2 id="print-cv-title">Print CV</h2>
+<p>Pilih salah satu format. Pratinjau menampilkan halaman pertama. Klik gambar atau tautan untuk membuka PDF lengkap.</p>
+<div class="print-cv-grid">
+<article class="print-cv-card"><h3>CV BRIN</h3><a class="thumb" href="assets/cv/CV_Nur_Adi_Saputra_BRIN.pdf" target="_blank" rel="noopener"><img src="assets/cv/preview-brin.jpg" alt="Halaman pertama CV BRIN" loading="lazy"></a><a class="open" href="assets/cv/CV_Nur_Adi_Saputra_BRIN.pdf" target="_blank" rel="noopener">Buka PDF lengkap ↗</a></article>
+<article class="print-cv-card"><h3>CV Formal</h3><a class="thumb" href="assets/cv/CV_Nur_Adi_Saputra_Formal.pdf" target="_blank" rel="noopener"><img src="assets/cv/preview-formal.jpg" alt="Halaman pertama CV Formal" loading="lazy"></a><a class="open" href="assets/cv/CV_Nur_Adi_Saputra_Formal.pdf" target="_blank" rel="noopener">Buka PDF lengkap ↗</a></article>
+<article class="print-cv-card"><h3>CV Coloured</h3><a class="thumb" href="assets/cv/CV_Nur_Adi_Saputra_Modern.pdf" target="_blank" rel="noopener"><img src="assets/cv/preview-coloured.jpg" alt="Halaman pertama CV Coloured" loading="lazy"></a><a class="open" href="assets/cv/CV_Nur_Adi_Saputra_Modern.pdf" target="_blank" rel="noopener">Buka PDF lengkap ↗</a></article>
+</div>
+<a class="print-cv-close" href="#home">Kembali ke beranda</a>
+</section>
 <section class="hero" id="home">
 <div class="hero-grid"></div>
 <div class="hero-copy">
