@@ -2085,5 +2085,30 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
 })();
 </script>
 <style id="contact-fit">html body #contact.contact{padding:clamp(16px,3vh,40px) 7vw!important}html body #contact .contact-detail{margin-top:12px!important;padding-top:8px!important;padding-bottom:8px!important}html body #contact h2{margin:10px 0 16px!important;font-size:clamp(44px,4.8vw,80px)!important}</style>
+<script id="fit-one-screen">
+(function(){
+  function fit(){
+    var main=document.querySelector('main'); if(!main) return;
+    var target=main.clientHeight-30;
+    var secs=[].slice.call(main.querySelectorAll(':scope>section'));
+    secs.forEach(function(s){ s.style.zoom=''; });
+    secs.forEach(function(s){
+      if(getComputedStyle(s).display==='none') return;
+      var need=s.scrollHeight;
+      var scale=Math.min(1, target/need);
+      if(scale<1) s.style.zoom=(Math.floor(scale*1000)/1000).toString();
+    });
+  }
+  var t;
+  function later(){ clearTimeout(t); t=setTimeout(fit,60); }
+  window.addEventListener('load',later);
+  window.addEventListener('resize',later);
+  window.addEventListener('hashchange',later);
+  document.addEventListener('click',later);
+  try{ new MutationObserver(later).observe(document.querySelector('main'),{childList:true,subtree:true}); }catch(e){}
+  later();
+})();
+</script>
+<style id="single-page-only">html body main>section:not(.page-active),html body main #contact.contact:not(.page-active),html body #contact.contact:not(.page-active){display:none!important}</style>
 </body>
 </html>
