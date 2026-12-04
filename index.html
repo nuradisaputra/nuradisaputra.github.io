@@ -76,6 +76,12 @@ html body #research .section-heading p,html body #identifiers .section-heading p
 /* Kecilkan paragraf profesional di About agar konten di bawahnya naik (permintaan Nur) */
 #about .large-copy{font-size:17px!important;line-height:1.45!important}
 @media(max-width:560px){#about .large-copy{font-size:15px!important;line-height:1.5!important}}
+
+/* Garis kartu 1 px, dan kartu merespons hover maupun pilih (permintaan Nur) */
+html body #projects .project-item,html body #oral-presentation .oral-presentation-item,html body #books .book-item,html body #patents .patent-item,html body #publications .publication-list article,html body #reviewer .reviewer-card,html body #identifiers .identifier-card,html body #identifiers .additional-profile-card{border:1px solid #9bb89a!important;border-left:1px solid #9bb89a!important;border-right:1px solid #9bb89a!important;box-shadow:none!important;outline:none!important;transition:background-color .2s,color .2s,border-color .2s!important;cursor:pointer}
+html body #projects .project-item:is(:hover,:active,:focus-visible,:focus-within),html body #oral-presentation .oral-presentation-item:is(:hover,:active,:focus-visible,:focus-within),html body #books .book-item:is(:hover,:active,:focus-visible,:focus-within),html body #patents .patent-item:is(:hover,:active,:focus-visible,:focus-within),html body #publications .publication-list article:is(:hover,:active,:focus-visible,:focus-within){background-color:#dcefc4!important;box-shadow:inset 0 0 0 1px #3F6212!important;border-color:#3F6212!important}
+html body #reviewer .reviewer-card:is(:hover,:active,:focus-visible,:focus-within),html body #identifiers .identifier-card:is(:hover,:active,:focus-visible,:focus-within),html body #identifiers .additional-profile-card:is(:hover,:active,:focus-visible,:focus-within){background-color:#3F6212!important;border-color:#3F6212!important;color:#fff!important}
+html body #reviewer .reviewer-card:is(:hover,:active,:focus-visible,:focus-within) *,html body #identifiers .identifier-card:is(:hover,:active,:focus-visible,:focus-within) *,html body #identifiers .additional-profile-card:is(:hover,:active,:focus-visible,:focus-within) *{color:#fff!important}
 </style>
 <style>
 
