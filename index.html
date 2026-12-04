@@ -82,6 +82,9 @@ html body #projects .project-item,html body #oral-presentation .oral-presentatio
 html body #projects .project-item:is(:hover,:active,:focus-visible,:focus-within),html body #oral-presentation .oral-presentation-item:is(:hover,:active,:focus-visible,:focus-within),html body #books .book-item:is(:hover,:active,:focus-visible,:focus-within),html body #patents .patent-item:is(:hover,:active,:focus-visible,:focus-within),html body #publications .publication-list article:is(:hover,:active,:focus-visible,:focus-within){background-color:#dcefc4!important;box-shadow:inset 0 0 0 1px #3F6212!important;border-color:#3F6212!important}
 html body #reviewer .reviewer-card:is(:hover,:active,:focus-visible,:focus-within),html body #identifiers .identifier-card:is(:hover,:active,:focus-visible,:focus-within),html body #identifiers .additional-profile-card:is(:hover,:active,:focus-visible,:focus-within){background-color:#3F6212!important;border-color:#3F6212!important;color:#fff!important}
 html body #reviewer .reviewer-card:is(:hover,:active,:focus-visible,:focus-within) *,html body #identifiers .identifier-card:is(:hover,:active,:focus-visible,:focus-within) *,html body #identifiers .additional-profile-card:is(:hover,:active,:focus-visible,:focus-within) *{color:#fff!important}
+
+/* Tahun dan DOI tetap kontras saat disorot (permintaan Nur) */
+html body #publications .publication-list article:is(:hover,:active,:focus-visible,:focus-within) .pub-year,html body #publications .publication-list article:is(:hover,:active,:focus-visible,:focus-within)>a{color:#fff!important;background-color:#3F6212!important}
 </style>
 <style>
 
