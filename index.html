@@ -2110,6 +2110,18 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
 })();
 </script>
 <style id="single-page-only">html body main>section:not(.page-active),html body main #contact.contact:not(.page-active),html body #contact.contact:not(.page-active){display:none!important}</style>
+<style id="project-year-order">
+html body #projects .project-item{grid-template-columns:minmax(0,1fr) 70px minmax(180px,250px)!important;align-items:center!important}
+html body #projects .project-item>h3{grid-column:1!important;grid-row:1!important;min-width:0!important}
+html body #projects .project-item>.project-year{grid-column:2!important;grid-row:1!important;text-align:center!important;margin:0!important;padding:0 8px!important;border-left:1px solid #c8dccb!important;border-right:1px solid #c8dccb!important}
+html body #projects .project-item>.project-funder:not(.project-year){grid-column:3!important;grid-row:1!important;padding-left:12px!important}
+@media (max-width:760px){
+  html body #projects .project-item{grid-template-columns:1fr!important}
+  html body #projects .project-item>h3,html body #projects .project-item>.project-year,html body #projects .project-item>.project-funder:not(.project-year){grid-column:auto!important;grid-row:auto!important}
+  html body #projects .project-item>.project-year{text-align:left!important;border:0!important;padding:0!important}
+  html body #projects .project-item>.project-funder:not(.project-year){padding-left:0!important}
+}
+</style>
 <style id="reviewer-cert-fix">
 html body #reviewer .reviewer-grid{overflow:visible!important;align-content:start!important}
 html body #reviewer .reviewer-card{min-height:0!important;height:auto!important}
