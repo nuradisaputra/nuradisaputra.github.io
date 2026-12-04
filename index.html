@@ -1388,26 +1388,35 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
 .cert-foot a{color:#0E7C66}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}main>section:not(#identifiers) .research-card:hover,main>section:not(#identifiers) .publication-list article:hover{transform:none!important}}
 </style>
-<style id="stage-1b-colors">
-main>section{--accent-soft:rgba(14,124,102,.08)}
-#projects{--accent-soft:rgba(180,83,9,.08)}
-#publications{--accent-soft:rgba(124,58,237,.08)}
-#oral-presentation{--accent-soft:rgba(190,24,93,.08)}
-#books{--accent-soft:rgba(77,124,15,.09)}
-#patents{--accent-soft:rgba(14,116,144,.08)}
-#reviewer{--accent-soft:rgba(67,56,202,.08)}
-#metadata-ongoing{--accent-soft:rgba(71,85,105,.08)}
-#about{--accent-soft:rgba(194,65,12,.08)}
-:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading h2{color:var(--accent)!important}
-:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .eyebrow{color:var(--accent)!important}
-:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#about) :is(.research-card,.project-item,.publication-list article,.oral-presentation-item,.book-item,.patent-item,.reviewer-card){background-color:var(--accent-soft)!important;box-shadow:inset 5px 0 0 var(--accent)}
-:is(#research,#publications) :is(.research-card,.publication-list article):hover{box-shadow:inset 5px 0 0 var(--accent),0 10px 24px rgba(20,48,42,.10)!important}
-:is(#publications,#oral-presentation,#reviewer) :is(.pub-year,.oral-year,.reviewer-quartile){background:var(--accent);color:#fff!important;padding:2px 10px;border-radius:999px;font-weight:700;display:inline-block;line-height:1.5}
-#research .research-card .tag{background:var(--accent);color:#fff!important;padding:2px 10px;border-radius:999px;display:inline-block}
-#patents .patent-meta span:nth-child(2) strong{background:var(--accent);color:#fff;padding:1px 10px;border-radius:999px;display:inline-block}
-#projects .project-funder strong{color:var(--accent)}
-:is(#books,#patents) small{color:var(--accent)!important}
-#reviewer .reviewer-year{color:var(--accent)}
+<style id="stage-1c-bold">
+#research{--p:#065F46;--a:#6EE7B7;--t:#E7F8F0;--accent:#065F46}
+#projects{--p:#9A3412;--a:#FFE0C2;--t:#FFF1E6;--accent:#9A3412}
+#publications{--p:#5B21B6;--a:#DDD6FE;--t:#F0EAFE;--accent:#5B21B6}
+#oral-presentation{--p:#9D174D;--a:#FBCFE8;--t:#FDEAF3;--accent:#9D174D}
+#books{--p:#3F6212;--a:#D9F99D;--t:#F1F9E2;--accent:#3F6212}
+#patents{--p:#155E75;--a:#A5F3FC;--t:#E5F7FB;--accent:#155E75}
+#reviewer{--p:#3730A3;--a:#C7D2FE;--t:#EBEEFF;--accent:#3730A3}
+#metadata-ongoing{--p:#1E293B;--a:#FACC15;--t:#EEF1F5;--accent:#1E293B}
+#about{--p:#991B1B;--a:#FECACA;--t:#FDECEC;--accent:#991B1B}
+:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading{background:var(--p);border-radius:12px;padding:12px 20px;max-width:none!important;width:100%}
+:is(#projects,#publications,#oral-presentation,#patents,#reviewer) [aria-current="page"]{background:var(--p)!important;border-color:var(--p)!important;color:#fff!important}
+:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading h2{color:#fff!important}
+:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading .eyebrow,:is(#reviewer) .section-heading .section-kicker{color:var(--a)!important}
+:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading :is(.muted,p:not(.eyebrow)){color:rgba(255,255,255,.92)!important}
+:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#about) :is(.research-card,.project-item,.publication-list article,.oral-presentation-item,.book-item,.patent-item,.reviewer-card){background-color:#fff!important;box-shadow:inset 8px 0 0 var(--p),inset 0 0 0 2px var(--p)}
+:is(#projects,#publications,#oral-presentation,#patents) :is(.project-item,.publication-list article,.oral-presentation-item,.patent-item):nth-child(even){background-color:var(--t)!important}
+:is(#research,#publications) :is(.research-card,.publication-list article):hover{box-shadow:inset 8px 0 0 var(--p),inset 0 0 0 2px var(--p),0 10px 24px rgba(20,48,42,.14)!important}
+#research .research-card{background-color:var(--t)!important}
+#research .research-card:hover{background-color:var(--p)!important}
+#research .research-card:hover :is(h3,p,.research-symbol){color:#fff!important}
+#research .research-card:hover .tag{background:var(--a);color:#14302A!important}
+:is(#publications,#oral-presentation,#reviewer) :is(.pub-year,.oral-year,.reviewer-quartile){background:var(--p);color:#fff!important;padding:2px 10px;border-radius:999px;font-weight:700;display:inline-block;line-height:1.5}
+#research .research-card .tag{background:var(--p);color:#fff!important;padding:2px 10px;border-radius:999px;display:inline-block}
+#patents .patent-meta span:nth-child(2) strong{background:var(--p);color:#fff;padding:1px 10px;border-radius:999px;display:inline-block}
+#publications .publication-list article>a{background:var(--p)!important;color:#fff!important}
+#projects .project-funder strong{color:var(--p)}
+:is(#books,#patents) small{color:var(--p)!important}
+#reviewer .reviewer-year{color:var(--p)}
 </style>
 </head>
 <body>
