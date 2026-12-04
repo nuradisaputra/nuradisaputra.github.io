@@ -111,6 +111,22 @@ html body #contact .contact-detail{align-items:stretch!important;text-align:left
 /* Efek terangkat saat daftar dipilih di semua menu (permintaan Nur) */
 html body #projects .project-item,html body #oral-presentation .oral-presentation-item,html body #books .book-item,html body #patents .patent-item,html body #publications .publication-list article,html body #reviewer .reviewer-card,html body #identifiers .identifier-card,html body #identifiers .additional-profile-card{transition:transform .2s ease,box-shadow .2s ease,background-color .2s,color .2s,border-color .2s!important}
 html body #projects .project-item:is(:hover,:active,:focus-visible,:focus-within),html body #oral-presentation .oral-presentation-item:is(:hover,:active,:focus-visible,:focus-within),html body #books .book-item:is(:hover,:active,:focus-visible,:focus-within),html body #patents .patent-item:is(:hover,:active,:focus-visible,:focus-within),html body #publications .publication-list article:is(:hover,:active,:focus-visible,:focus-within),html body #reviewer .reviewer-card:is(:hover,:active,:focus-visible,:focus-within),html body #identifiers .identifier-card:is(:hover,:active,:focus-visible,:focus-within),html body #identifiers .additional-profile-card:is(:hover,:active,:focus-visible,:focus-within){transform:translateY(-3px)!important;box-shadow:0 8px 16px rgba(31,70,40,.16),inset 0 0 0 1px #3F6212!important}
+
+/* PRINT CV sejajar dengan tombol garis tiga, dan kontras (permintaan Pak Adi) */
+html body .brand-wrap{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+html body .brand-wrap .brand{flex-basis:100%!important}
+html body .brand-wrap .print-cv{background:#3F6212!important;color:#fff!important;border:1px solid #3F6212!important;padding:6px 12px!important;font-weight:700!important}
+html body .brand-wrap .print-cv:hover,html body .brand-wrap .print-cv:focus-visible{background:#2a4209!important;border-color:#2a4209!important;color:#fff!important}
+html body .brand-wrap{width:100%!important;box-sizing:border-box!important;text-align:left!important}
+html body .brand-wrap .brand{width:100%!important}
+html body .brand-wrap .print-cv{margin:0!important;flex:0 0 auto!important}
+html body .brand-wrap .menu-toggle{margin-left:auto!important;align-self:center!important;flex:0 0 auto!important;width:auto!important;height:auto!important;margin-top:0!important;margin-bottom:0!important;border:1px solid var(--line)!important;padding:4px 10px!important}
+
+/* Baris kedua: PRINT CV di kiri, tombol garis tiga di kanan, sejajar (permintaan Pak Adi) */
+html body .brand-wrap{display:grid!important;grid-template-columns:auto auto!important;justify-content:space-between!important;align-items:center!important;column-gap:12px!important;row-gap:10px!important;width:100%!important}
+html body .brand-wrap .brand{grid-column:1 / -1!important;justify-self:start!important}
+html body .brand-wrap .print-cv{grid-column:1!important;justify-self:start!important;align-self:center!important}
+html body .brand-wrap .menu-toggle{grid-column:2!important;justify-self:end!important;align-self:center!important;margin:0!important}
 </style>
 <style>
 
@@ -1518,8 +1534,8 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
 </head>
 <body>
 <header class="site-header">
-<div class="brand-wrap"><a class="brand" href="#home"><span>NUR ADI SAPUTRA, Ph.D.<span class="brand-sub">MATERIALS • ENERGY • INNOVATION</span></span></a><a class="print-cv" href="#print-cv">PRINT CV</a></div>
-<button aria-expanded="false" aria-label="Open navigation" class="menu-toggle">☰</button>
+<div class="brand-wrap"><a class="brand" href="#home"><span>NUR ADI SAPUTRA, Ph.D.<span class="brand-sub">MATERIALS • ENERGY • INNOVATION</span></span></a><a class="print-cv" href="#print-cv">PRINT CV</a><button aria-expanded="false" aria-label="Open navigation" class="menu-toggle">☰</button></div>
+
 <nav aria-label="Main navigation" class="nav"><a href="#home">Home</a><a href="#research">Research Field</a><a href="#identifiers">Research IDs</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#oral-presentation">Oral Presentation</a><a href="#books">Books</a><a href="#patents">Patents</a><a href="#reviewer">Reviewer</a><a href="#metadata-ongoing">Metadata (On-going)</a><a href="#about">About</a><a class="nav-contact" href="#contact">Contact ↗</a>
 </nav>
 </header>
