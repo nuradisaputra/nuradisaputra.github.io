@@ -155,6 +155,10 @@ html body .cine-stack{max-width:240px!important;gap:12px!important}
 @media(max-width:760px){html body .hero-visual.cine{display:block!important;height:auto!important;min-height:0!important}html body .hero-visual.cine .cine-sphere{margin:0 auto 16px!important}html body .hero-visual.cine .cine-stack{margin:0 auto!important}}
 
 @media(max-width:760px){html body section.hero{grid-template-rows:auto auto!important;height:auto!important;min-height:0!important}html body .hero-visual.cine{align-self:start!important;min-height:max-content!important;height:auto!important}}
+
+/* Hero dijeda saat tidak terlihat; animasi video dan bola ikut berhenti (permintaan Pak Adi) */
+.hero.is-paused .cine-sphere,.hero.is-paused .cine-ring,.hero.is-paused .cine-ball::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.hero .cine-card video{display:none}}
 </style>
 <style>
 
@@ -1590,9 +1594,9 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
 <div aria-label="Animated sphere and material structure animations" class="hero-visual cine">
 <div aria-hidden="true" class="cine-sphere"><svg aria-hidden="true" class="cine-ring" viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="96" ry="34" transform="rotate(-18 100 100)"></ellipse><ellipse cx="100" cy="100" rx="90" ry="28" transform="rotate(24 100 100)"></ellipse></svg><div class="cine-ball"></div></div>
 <div class="cine-stack">
-<figure class="cine-card"><img alt="" decoding="async" height="356" loading="lazy" src="assets/hero/sem-pori.gif" width="480"/></figure>
-<figure class="cine-card"><img alt="" decoding="async" height="360" loading="lazy" src="assets/hero/hex-carbon.gif" width="360"/></figure>
-<figure class="cine-card"><img alt="" decoding="async" height="294" loading="lazy" src="assets/hero/grafit-layers.gif" width="480"/></figure>
+<figure class="cine-card"><video aria-hidden="true" autoplay disablepictureinpicture height="356" loop muted playsinline preload="auto" width="480"><source src="assets/hero/sem-pori.webm" type="video/webm"/><source src="assets/hero/sem-pori.mp4" type="video/mp4"/></video></figure>
+<figure class="cine-card"><video aria-hidden="true" autoplay disablepictureinpicture height="360" loop muted playsinline preload="auto" width="360"><source src="assets/hero/hex-carbon.webm" type="video/webm"/><source src="assets/hero/hex-carbon.mp4" type="video/mp4"/></video></figure>
+<figure class="cine-card"><video aria-hidden="true" autoplay disablepictureinpicture height="294" loop muted playsinline preload="auto" width="480"><source src="assets/hero/grafit-layers.webm" type="video/webm"/><source src="assets/hero/grafit-layers.mp4" type="video/mp4"/></video></figure>
 </div>
 </div>
 </section>
@@ -2046,6 +2050,24 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
   dlg.querySelector('.cert-close').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
   dlg.addEventListener('close',function(){frame.src='about:blank';});
+})();
+</script>
+
+<script>
+(function(){
+  var hero=document.getElementById('home'); if(!hero) return;
+  var vids=[].slice.call(hero.querySelectorAll('.cine-card video'));
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setPlaying(on){
+    hero.classList.toggle('is-paused', !on);
+    vids.forEach(function(v){ if(on){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else { v.pause(); } });
+  }
+  if(reduce){ setPlaying(false); return; }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ setPlaying(e.isIntersecting && e.intersectionRatio>0.15); }); },{threshold:[0,0.15,0.5]});
+    io.observe(hero);
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) setPlaying(false); });
 })();
 </script>
 </body>
