@@ -159,6 +159,20 @@ html body .cine-stack{max-width:240px!important;gap:12px!important}
 /* Hero dijeda saat tidak terlihat; animasi video dan bola ikut berhenti (permintaan Pak Adi) */
 .hero.is-paused .cine-sphere,.hero.is-paused .cine-ring,.hero.is-paused .cine-ball::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.hero .cine-card video{display:none}}
+
+/* Hero: 2 kolom, semua visual muat satu layar, tanpa bingkai (permintaan Pak Adi) */
+html body .hero-visual.cine{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;align-items:center!important;justify-items:center!important;width:min(440px,38vw)!important;max-width:440px!important;position:absolute!important;top:50%!important;right:3%!important;left:auto!important;bottom:auto!important;transform:translateY(-50%)!important;height:auto!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0!important;overflow:visible!important}
+html body .hero-visual.cine .cine-sphere{grid-column:1!important;grid-row:1!important;width:190px!important;height:190px!important;margin:0!important;justify-self:center!important}
+html body .hero-visual.cine .cine-stack{display:contents!important}
+html body .hero-visual.cine .cine-card{grid-column:auto!important;margin:0!important;width:100%!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;overflow:visible!important}
+html body .hero-visual.cine .cine-card:nth-of-type(1){grid-column:2!important;grid-row:1!important}
+html body .hero-visual.cine .cine-card:nth-of-type(2){grid-column:1!important;grid-row:2!important}
+html body .hero-visual.cine .cine-card:nth-of-type(3){grid-column:2!important;grid-row:2!important}
+html body .hero-visual.cine .cine-card::after{content:none!important;display:none!important}
+html body .hero-visual.cine .cine-card video{display:block!important;width:100%!important;height:auto!important;border-radius:0!important}
+@media(max-width:760px){html body section.hero{display:flex!important;flex-direction:column!important}html body .hero-visual.cine{position:relative!important;top:auto!important;right:auto!important;transform:none!important;width:100%!important;max-width:100%!important;margin:12px auto 0!important;grid-template-columns:1fr 1fr!important;gap:10px!important;display:grid!important;justify-items:center!important}html body .hero-visual.cine .cine-sphere{width:150px!important;height:150px!important}}
+
+@media(max-width:760px){html body section.hero{grid-template-rows:auto auto!important;height:auto!important;min-height:0!important}html body .hero-visual.cine{align-self:start!important;height:auto!important;min-height:max-content!important;grid-auto-rows:auto!important}}
 </style>
 <style>
 
