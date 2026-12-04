@@ -1,0 +1,84 @@
+name: Build CV PDFs
+
+on:
+  push:
+    branches:
+      - claude/project-thread-n7nbco
+    paths:
+      - 'cv/**'
+      - '.github/workflows/build-cv.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1.49.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Install poppler (for page previews)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+
+      - name: Build CV HTML
+        run: |
+          python3 cv/build_cv.py
+          python3 cv/brin_cv.py
+
+      - name: Render PDFs and previews
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: |
+          node cv/render.js
+          bash cv/previews.sh
+
+      - name: Commit, push and merge into main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cv
+          if git diff --cached --quiet; then
+            echo "CV PDFs unchanged; nothing to publish."
+            exit 0
+          fi
+          git commit -m "Rebuild CV PDFs"
+          git push origin "HEAD:$BRANCH"
+          OWNER="${REPO%%/*}"
+          cat > "$RUNNER_TEMP/body.md" <<'BODY'
+          <!-- claude-projects-attribution: {"github_login":"nuradisaputra"} -->
+          _Requested by **Nur Adi Saputra** · [project thread](https://claude.ai/code/project/chan_01F82QN7Mp9oyegNtNMkkFgJ?thread=cmsg_01F82QN7Mp9oyegNtNMkkFgJXCMExywesbLudDmPpLPDys)_
+
+          Opened automatically by the CV build workflow after the CV PDFs were rebuilt.
+          BODY
+          PR=$(gh api "repos/$REPO/pulls?state=open&head=$OWNER:$BRANCH" --jq '.[0].number // empty')
+          if [ -z "$PR" ]; then
+            PR=$(gh api -X POST "repos/$REPO/pulls" \
+              -f title="Publish $BRANCH" \
+              -f head="$BRANCH" \
+              -f base=main \
+              -F body=@"$RUNNER_TEMP/body.md" \
+              --jq .number)
+          fi
+          gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=squash --jq '"Merged PR #'"$PR"': " + (.merged|tostring)'
