@@ -1429,6 +1429,15 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
 #metadata-ongoing{--p:#3F6212;--a:#D9F99D;--t:#F1F9E2;--accent:#3F6212}
 #about{--p:#3F6212;--a:#D9F99D;--t:#F1F9E2;--accent:#3F6212}
 </style>
+<style id="titles-thin-frames">
+#identifiers{--p:#3F6212;--a:#D9F99D;--t:#F1F9E2;--accent:#3F6212}
+:is(#research,#identifiers,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading{background:var(--p);border-radius:12px;padding:12px 20px;max-width:none!important;width:100%}
+:is(#research,#identifiers,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading h2{color:#fff!important}
+:is(#research,#identifiers,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading .eyebrow{color:var(--a)!important}
+:is(#research,#identifiers,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading :is(.muted,p:not(.eyebrow)){color:rgba(255,255,255,.92)!important}
+:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#about) :is(.research-card,.project-item,.publication-list article,.oral-presentation-item,.book-item,.patent-item,.reviewer-card){box-shadow:inset 4px 0 0 var(--p),inset 0 0 0 1px var(--p)!important}
+:is(#research,#publications) :is(.research-card,.publication-list article):hover{box-shadow:inset 4px 0 0 var(--p),inset 0 0 0 1px var(--p),0 8px 18px rgba(20,48,42,.10)!important}
+</style>
 </head>
 <body>
 <header class="site-header">
