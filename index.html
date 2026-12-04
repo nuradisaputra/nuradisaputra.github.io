@@ -1388,6 +1388,27 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
 .cert-foot a{color:#0E7C66}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}main>section:not(#identifiers) .research-card:hover,main>section:not(#identifiers) .publication-list article:hover{transform:none!important}}
 </style>
+<style id="stage-1b-colors">
+main>section{--accent-soft:rgba(14,124,102,.08)}
+#projects{--accent-soft:rgba(180,83,9,.08)}
+#publications{--accent-soft:rgba(124,58,237,.08)}
+#oral-presentation{--accent-soft:rgba(190,24,93,.08)}
+#books{--accent-soft:rgba(77,124,15,.09)}
+#patents{--accent-soft:rgba(14,116,144,.08)}
+#reviewer{--accent-soft:rgba(67,56,202,.08)}
+#metadata-ongoing{--accent-soft:rgba(71,85,105,.08)}
+#about{--accent-soft:rgba(194,65,12,.08)}
+:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .section-heading h2{color:var(--accent)!important}
+:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#metadata-ongoing,#about) .eyebrow{color:var(--accent)!important}
+:is(#research,#projects,#publications,#oral-presentation,#books,#patents,#reviewer,#about) :is(.research-card,.project-item,.publication-list article,.oral-presentation-item,.book-item,.patent-item,.reviewer-card){background-color:var(--accent-soft)!important;box-shadow:inset 5px 0 0 var(--accent)}
+:is(#research,#publications) :is(.research-card,.publication-list article):hover{box-shadow:inset 5px 0 0 var(--accent),0 10px 24px rgba(20,48,42,.10)!important}
+:is(#publications,#oral-presentation,#reviewer) :is(.pub-year,.oral-year,.reviewer-quartile){background:var(--accent);color:#fff!important;padding:2px 10px;border-radius:999px;font-weight:700;display:inline-block;line-height:1.5}
+#research .research-card .tag{background:var(--accent);color:#fff!important;padding:2px 10px;border-radius:999px;display:inline-block}
+#patents .patent-meta span:nth-child(2) strong{background:var(--accent);color:#fff;padding:1px 10px;border-radius:999px;display:inline-block}
+#projects .project-funder strong{color:var(--accent)}
+:is(#books,#patents) small{color:var(--accent)!important}
+#reviewer .reviewer-year{color:var(--accent)}
+</style>
 </head>
 <body>
 <header class="site-header">
