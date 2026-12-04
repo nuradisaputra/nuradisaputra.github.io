@@ -43,6 +43,18 @@
 #oral-presentation .keynote-presentation{border-left:1px solid #8fbd9b!important}
 #projects .project-item:hover,#oral-presentation .oral-presentation-item:hover,#books .book-item:hover,#patents .patent-item:hover,#publications .publication-list article:hover{background:#3F6212!important;cursor:pointer}
 #projects .project-item:hover *,#oral-presentation .oral-presentation-item:hover *,#books .book-item:hover *,#patents .patent-item:hover *,#publications .publication-list article:hover *{color:#fff!important}
+
+/* Perbesar judul bagian menu (permintaan Nur) */
+.content-page .section-heading h2,#publications .section-heading h2,#projects .section-heading h2{font-size:clamp(40px,5.4vw,72px)!important;line-height:1.05!important}
+
+/* Sertifikat reviewer: sorot olive (permintaan Nur) */
+#reviewer .reviewer-card{transition:background-color .2s,color .2s,border-color .2s;border:1px solid #c8dccb}
+#reviewer .reviewer-card:hover{background:#3F6212!important;border-color:#3F6212!important;cursor:pointer}
+#reviewer .reviewer-card:hover *{color:#fff!important}
+
+/* Teks putih saat disorot (permintaan Nur) */
+#identifiers .additional-profile-card:hover *,#identifiers .additional-profile-card:hover .id-label,#identifiers .additional-profile-card:hover .id-value,#identifiers .additional-profile-card:hover .id-link{color:#fff!important}
+#reviewer .reviewer-card:hover *,#reviewer .reviewer-card:hover h3,#reviewer .reviewer-card:hover .reviewer-quartile{color:#fff!important}
 </style>
 <style>
 
@@ -1768,7 +1780,7 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
     const reviewerItems = [...reviewerGrid.querySelectorAll('.reviewer-card')];
     reviewerItems.sort((a, b) => (b.dataset.sortDate || '').localeCompare(a.dataset.sortDate || ''));
     reviewerItems.forEach(item => reviewerGrid.appendChild(item));
-    const reviewerPageSize = 3;
+    const reviewerPageSize = 5;
     const reviewerPageCount = Math.max(1, Math.ceil(reviewerItems.length / reviewerPageSize));
     let reviewerPage = 1;
     function renderReviewerPage(nextPage) {
@@ -1802,7 +1814,7 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
   const projectPager = document.getElementById('projects-pagination');
   if (projectList && projectPager) {
     const projectItems = sortNewestFirst(projectList, item => yearFromText(item.querySelector('.project-year')?.textContent));
-    const projectPageSize = 7;
+    const projectPageSize = 5;
     const projectPageCount = Math.max(1, Math.ceil(projectItems.length / projectPageSize));
     let projectPage = 1;
     function renderProjectPage(nextPage) {
@@ -1836,7 +1848,7 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
   const oralPager = document.getElementById('oral-presentation-pagination');
   if (oralList && oralPager) {
     const oralItems = sortNewestFirst(oralList, item => yearFromText(item.dataset.year || item.querySelector('.oral-year')?.textContent));
-    const oralPageSize = 7;
+    const oralPageSize = 5;
     const oralPageCount = Math.max(1, Math.ceil(oralItems.length / oralPageSize));
     let oralPage = 1;
     function renderOralPage(nextPage) {
@@ -1876,7 +1888,7 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
       const yearText = item.querySelector('.patent-meta span:first-child strong')?.textContent;
       return yearFromText(yearText) || yearFromText(item.querySelector('.patent-meta span:last-child strong')?.textContent);
     });
-    const patentPageSize = 7;
+    const patentPageSize = 5;
     const patentPageCount = Math.max(1, Math.ceil(patentItems.length / patentPageSize));
     let patentPage = 1;
     function renderPatentPage(nextPage) {
