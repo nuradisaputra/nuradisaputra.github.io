@@ -1597,6 +1597,7 @@ main>section:not(#identifiers) .research-card,main>section:not(#identifiers) .pu
 <a class="print-cv-close" href="#home">Back to home</a>
 </section>
 <section class="hero" id="home">
+<video class="home-bg" aria-hidden="true" autoplay loop muted playsinline preload="auto" disablepictureinpicture><source src="assets/hero/home-pori.webm" type="video/webm"/><source src="assets/hero/home-pori.mp4" type="video/mp4"/></video>
 <div class="hero-grid"></div>
 <div class="hero-copy">
 <p class="eyebrow"><span class="pulse"></span> PERSONAL RESEARCH WEBSITE</p>
@@ -2152,5 +2153,11 @@ html body #contact .contact-detail{display:flex!important;flex-direction:column!
   });
 })();
 </script>
+<style id="home-pori-bg">
+html body #home.hero{position:relative!important;overflow:hidden!important}
+html body #home .home-bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important;pointer-events:none!important}
+html body #home::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(234,244,234,.92) 0%,rgba(234,244,234,.84) 45%,rgba(234,244,234,.6) 100%);pointer-events:none}
+html body #home>*:not(.home-bg){position:relative;z-index:2}
+</style>
 </body>
 </html>
