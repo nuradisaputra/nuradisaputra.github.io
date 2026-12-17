@@ -2,8 +2,8 @@ import html, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(HERE, 'build'), exist_ok=True)
 E = html.escape
-NAME = "Nur Adi Saputra, Ph.D."
-DISPLAY = "Nur Adi Saputra, Ph.D."
+NAME = "Dr. Nur Adi Saputra, S.Hut., M.Sc."
+DISPLAY = "Dr. Nur Adi Saputra, S.Hut., M.Sc."
 TITLE = "Researcher, National Research and Innovation Agency (BRIN), Indonesia"
 EMAIL = "nadisaputra@gmail.com"
 INTEREST = [
@@ -13,7 +13,7 @@ INTEREST = [
     ("Materials Engineering and Characterization", "Process development, performance analysis, materials characterization, and parameter optimization."),
 ]
 EDU = [
-    ("Doctorate (Ph.D.)", "IPB University"),
+    ("Doctorate (Dr.)", "IPB University"),
     ("M.Sc.", "Yeungnam University"),
     ("S.Hut. (Forestry)", "Winaya Mukti University"),
     ("Diploma", "IPB University"),
