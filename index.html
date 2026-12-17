@@ -2065,7 +2065,7 @@ html body #contact .contact-detail{display:flex!important;flex-direction:column!
         item.classList.toggle('gen-miss', !hit);
       });
     });
-    btn.addEventListener('click',function(){ window.print(); });
+    btn.addEventListener('click',function(){ var sec=t.closest('section'); if(!sec){ window.print(); return; } document.body.classList.add('print-one-section'); sec.classList.add('print-target'); var done=function(){ document.body.classList.remove('print-one-section'); sec.classList.remove('print-target'); window.removeEventListener('afterprint',done); }; window.addEventListener('afterprint',done); window.print(); });
   });
 })();
 </script>
@@ -2084,5 +2084,8 @@ html body .site-header .print-cv{height:34px!important;line-height:34px!importan
 }
 </style>
 <style id="reviewer-grid-rows">html body #reviewer-list{flex:none!important;overflow:visible!important;min-height:auto!important}html body #reviewer .reviewer-grid{grid-auto-rows:auto!important;grid-template-rows:none!important;align-items:stretch!important;row-gap:18px}html body #reviewer .reviewer-card{height:auto!important}html body #reviewer .reviewer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #reviewer .certificate-link{height:112px!important;min-height:112px!important}html body #reviewer .reviewer-card{padding:14px!important}html body #reviewer .reviewer-card h3{min-height:0!important;margin-bottom:4px!important}html body #reviewer .reviewer-detail{margin-bottom:8px!important}html body #reviewer .reviewer-card .reviewer-meta{margin-bottom:8px!important}@media (max-height:820px){html body #reviewer .certificate-link{height:76px!important;min-height:76px!important}html body #reviewer .reviewer-card{padding:10px!important}html body #reviewer .reviewer-summary{margin-bottom:6px!important}html body #reviewer .reviewer-pagination{margin-top:8px!important}}</style>
+<style id="print-one-section">@media print{body.print-one-section .site-header,body.print-one-section .sidebar,body.print-one-section nav,body.print-one-section footer{display:none!important}body.print-one-section main>section:not(.print-target){display:none!important}body.print-one-section main>section.print-target{display:block!important;position:static!important;transform:none!important;zoom:1!important;height:auto!important;overflow:visible!important}body.print-one-section main{transform:none!important;zoom:1!important;height:auto!important;overflow:visible!important}}</style>
+<style id="research-tag-topright">#research .research-card{position:relative}#research .research-card .tag{position:absolute!important;top:14px!important;right:14px!important;bottom:auto!important;left:auto!important;margin:0!important;font-size:12px!important;letter-spacing:.06em!important;padding:6px 14px!important;border-radius:999px!important;box-shadow:0 2px 6px rgba(63,98,18,.25)}</style>
+<style id="reviewer-cert-frame">#reviewer .certificate-link{background:#fff!important;border:1px solid #9bb89a!important;box-shadow:0 2px 8px rgba(25,70,48,.08)}</style>
 </body>
 </html>
