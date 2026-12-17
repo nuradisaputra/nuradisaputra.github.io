@@ -104,6 +104,7 @@ ORAL = [
     ("Producing Commercial Lignocellulose-Derived Carbonaceous Material by Superheated Physical Activation as a Promising Supercapacitor Electrode", "The 2nd International Conference on Materials Science and Device Engineering (ICMSDE), Keynote Speaker", "2025"),
 ]
 SCIMAGO = {
+    "Fuel": "https://www.scimagojr.com/journalsearch.php?q=16313&tip=sid",
     "Materials Today Communications": "https://www.scimagojr.com/journalsearch.php?clean=0&q=21100369777&tip=sid",
     "Chemical Papers": "https://www.scimagojr.com/journalsearch.php?clean=0&q=21101016524&tip=sid",
     "SAINS TANAH Journal of Soil Science and Agroclimatology": "https://www.scimagojr.com/journalsearch.php?q=22804&tip=sid",
@@ -136,11 +137,13 @@ PATENTS = [
 ]
 CERT_BASE = "https://nuradisaputra.github.io/assets/certificates/"
 CERT = {
+    "Fuel": CERT_BASE + "fuel-review-certificate.pdf",
     "Materials Today Communications": CERT_BASE + "materials-today-communications-review-certificate.pdf",
     "Chemical Papers": CERT_BASE + "chemical-papers-review-certificate.pdf",
     "SAINS TANAH Journal of Soil Science and Agroclimatology": CERT_BASE + "sains-tanah-review-certificate.pdf",
 }
 REVIEW = [
+    ("Fuel", "Q1 2025", "1 review, December 2026"),
     ("Materials Today Communications", "Q1 2026", "1 review, November 2026"),
     ("Chemical Papers", "Q2 2026", "1 manuscript, 11 May 2026"),
     ("SAINS TANAH Journal of Soil Science and Agroclimatology", "Q2 2025", "Reviewer contribution, 20 February 2025"),
