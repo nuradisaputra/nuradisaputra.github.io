@@ -79,7 +79,7 @@ for i,(t,idn,y) in enumerate(PATENTS, 1):
 hki_html = tbl(["No","Judul / Tema HKI","Tahun","Nomor P/ID"], hki_rows, ["5%","63%","10%","22%"])
 
 rev_rows = []
-quart = {"Materials Today Communications":"Q1","Chemical Papers":"Q2","SAINS TANAH Journal of Soil Science and Agroclimatology":"Q2"}
+quart = {j: q.split()[0] for j,q,_ in REVIEW}
 for i,(j,q,d) in enumerate(REVIEW, 1):
     rev_rows.append([str(i), f'<a href="{CERT[j]}">{E(j)}</a>', E(quart.get(j,q)), E(d), f'<a href="{SCIMAGO[j]}">SCImagoJR</a>'])
 rev_html = tbl(["No","Jurnal","Kuartil","Keterangan","Sumber"], rev_rows, ["5%","45%","10%","30%","10%"])
