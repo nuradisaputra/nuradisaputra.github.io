@@ -33,7 +33,7 @@ def tbl(headers, rows, widths):
     return f'<table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>'
 
 ident = [
- ("Nama", "Nur Adi Saputra, S. Hut., M.Sc., Ph.D."),
+ ("Nama", "Dr. Nur Adi Saputra, S.Hut., M.Sc."),
  ("ORCID ID", f'<a href="{IDS_URL["ORCID"]}">0000-0003-1186-8529</a>'),
  ("Scopus ID", f'<a href="{IDS_URL["Scopus Author ID"]}">57215010539</a>'),
  ("Jenis Kelamin", "Pria"),
@@ -121,7 +121,7 @@ doc = f"""<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Daft
 <h2>H. Reviewer Jurnal</h2>
 {rev_html}
 <p class="stmt">Semua data yang saya isikan dan tercantum dalam biodata ini adalah benar dan dapat dipertanggungjawabkan secara hukum. Apabila di kemudian hari ternyata dijumpai ketidaksesuaian dengan kenyataan, saya sanggup menerima sanksi.<br>Demikian biodata ini saya buat dengan sebenarnya.</p>
-<table class="sig"><tr><td style="width:55%"></td><td>Tangerang Selatan, {PRINT_DATE}<br><img src="data:image/jpeg;base64,{sig}" style="height:44px;margin:4px 0 2px"><br><b>Nur Adi Saputra, S. Hut., M.Sc., Ph.D.</b><br>NIP. 198001242009121002</td></tr></table>
+<table class="sig"><tr><td style="width:55%"></td><td>Tangerang Selatan, {PRINT_DATE}<br><img src="data:image/jpeg;base64,{sig}" style="height:44px;margin:4px 0 2px"><br><b>Dr. Nur Adi Saputra, S.Hut., M.Sc.</b><br>NIP. 198001242009121002</td></tr></table>
 </body></html>"""
 open(os.path.join(HERE, 'build', 'brin.html'), 'w', encoding='utf-8').write(doc)
 print('html written', len(doc))
