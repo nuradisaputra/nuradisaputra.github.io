@@ -103,12 +103,6 @@ ORAL = [
     ("Pore Creation in Activated Carbon Derived from Red Calliandra Using a Superheated-Vapor Agent", "The 14th Symposium of the Indonesian Wood Researchers Society (IWoRS 2022)", "2022"),
     ("Producing Commercial Lignocellulose-Derived Carbonaceous Material by Superheated Physical Activation as a Promising Supercapacitor Electrode", "The 2nd International Conference on Materials Science and Device Engineering (ICMSDE), Keynote Speaker", "2025"),
 ]
-SCIMAGO = {
-    "Fuel": "https://www.scimagojr.com/journalsearch.php?q=16313&tip=sid",
-    "Materials Today Communications": "https://www.scimagojr.com/journalsearch.php?clean=0&q=21100369777&tip=sid",
-    "Chemical Papers": "https://www.scimagojr.com/journalsearch.php?clean=0&q=21101016524&tip=sid",
-    "SAINS TANAH Journal of Soil Science and Agroclimatology": "https://www.scimagojr.com/journalsearch.php?q=22804&tip=sid",
-}
 ONGOING = (
     "Metadata extraction (SIKAMPRET): Integrated Research Publication Metadata Curation System. "
     "A workflow dashboard for managing PDF records and extracting metadata. "
@@ -135,19 +129,15 @@ PATENTS = [
     ("Fluidized-Bed Biomass Drying System Using Direct Hot-Air Circulation", "S00202605043", ""),
     ("Functionalization Method for Pyrolysis Charcoal Using Liquid Smoke as an Antiseptic and Disinfectant Agent", "S00202605253", ""),
 ]
+import json as _json
+_RECORDS = _json.load(open(os.path.join(os.path.dirname(HERE), 'data', 'records.json'), encoding='utf-8'))
+# Reviewer data comes from data/records.json (same source as the website).
+# Newest year first; within a year, the most recently added record goes first.
+_REVIEWERS = sorted(reversed(_RECORDS['reviewers']), key=lambda r: -r['sort_year'])
+SCIMAGO = {r['title']: r['scimago'] for r in _REVIEWERS if r.get('scimago')}
 CERT_BASE = "https://nuradisaputra.github.io/assets/certificates/"
-CERT = {
-    "Fuel": CERT_BASE + "fuel-review-certificate.pdf",
-    "Materials Today Communications": CERT_BASE + "materials-today-communications-review-certificate.pdf",
-    "Chemical Papers": CERT_BASE + "chemical-papers-review-certificate.pdf",
-    "SAINS TANAH Journal of Soil Science and Agroclimatology": CERT_BASE + "sains-tanah-review-certificate.pdf",
-}
-REVIEW = [
-    ("Fuel", "Q1 2025", "1 review, December 2026"),
-    ("Materials Today Communications", "Q1 2026", "1 review, November 2026"),
-    ("Chemical Papers", "Q2 2026", "1 manuscript, 11 May 2026"),
-    ("SAINS TANAH Journal of Soil Science and Agroclimatology", "Q2 2025", "Reviewer contribution, 20 February 2025"),
-]
+CERT = {r['title']: CERT_BASE + os.path.basename(r['certificate']) for r in _REVIEWERS}
+REVIEW = [(r['title'], r['cv']['quartile'], r['cv']['detail']) for r in _REVIEWERS]
 BOOKS = [
     ("Integrated Charcoal Technology", "IPB Press, 2019, pp. 1-79"),
     ("Integrated Charcoal Technology: An Integrated Solution to Increase Land Productivity and Crops (book chapter)", "Edited volume, Development of Indonesia's Non-Timber Forest Products to Support the SDGs, IPB Press, 2019, pp. 223-241"),
